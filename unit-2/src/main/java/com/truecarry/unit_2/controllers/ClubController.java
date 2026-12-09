@@ -3,10 +3,10 @@ package com.truecarry.unit_2.controllers;
 import com.truecarry.unit_2.models.Club;
 import com.truecarry.unit_2.repositories.ClubRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/clubs")
@@ -14,6 +14,21 @@ public class ClubController {
 
     @Autowired
     private ClubRepository clubRepository;
+
+    @GetMapping
+    public List<Club> getAllClubs() {
+        return clubRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Club> getClubId(@PathVariable Long id) {
+        Club club = clubRepository.findById(id).orElse(null);
+
+        if (club == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(club);
+    }
 
     @PostMapping
     public Club createClub(@RequestBody Club club) {
