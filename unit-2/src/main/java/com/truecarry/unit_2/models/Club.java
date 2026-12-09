@@ -18,4 +18,44 @@ public class Club {
 
     public Club() {
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public Integer getClaimedCarry() {
+        return claimedCarry;
+    }
+
+    public void setClaimedCarry(Integer claimedCarry) {
+        this.claimedCarry = claimedCarry;
+    }
+
+    public boolean isInBag() {
+        return inBag;
+    }
+
+    public void setInBag(boolean inBag) {
+        this.inBag = inBag;
+    }
 }
