@@ -35,6 +35,21 @@ public class ClubController {
         return clubRepository.save(club);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Club> updateClub(@PathVariable Long id, @RequestBody Club updatedClub) {
+        Club club = clubRepository.findById(id).orElse(null);
+
+        if (club == null) {
+            return ResponseEntity.notFound().build();
+        }
+        club.setName(updatedClub.getName());
+        club.setType(updatedClub.getType());
+        club.setClaimedYards(updatedClub.getClaimedYards());
+        club.setInBag(updatedClub.isInBag());
+
+        return ResponseEntity.ok(clubRepository.save(club));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteClub(@PathVariable Long id) {
         if (!clubRepository.existsById(id)) {
