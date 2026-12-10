@@ -13,7 +13,7 @@ public class Club {
 
     private String name;
     private String type;
-    private Integer claimedCarry;
+    private Integer claimedYards;
     private boolean inBag = true;
 
     public Club() {
@@ -43,12 +43,12 @@ public class Club {
         this.type = type;
     }
 
-    public Integer getClaimedCarry() {
-        return claimedCarry;
+    public Integer getClaimedYards() {
+        return claimedYards;
     }
 
-    public void setClaimedCarry(Integer claimedCarry) {
-        this.claimedCarry = claimedCarry;
+    public void setClaimedYards(Integer claimedYards) {
+        this.claimedYards = claimedYards;
     }
 
     public boolean isInBag() {

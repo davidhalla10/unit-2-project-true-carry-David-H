@@ -34,4 +34,13 @@ public class ClubController {
     public Club createClub(@RequestBody Club club) {
         return clubRepository.save(club);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteClub(@PathVariable Long id) {
+        if (!clubRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        clubRepository.deleteById(id);
+        return ResponseEntity.notFound().build();
+    }
 }
