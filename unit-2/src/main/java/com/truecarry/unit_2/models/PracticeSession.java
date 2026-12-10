@@ -12,7 +12,7 @@ public class PracticeSession {
 
     private LocalDate date;
     private Integer targetYards;
-    private Integer averageYards;
+    private Integer averageCarry;
     private Integer shotCount;
 
     @ManyToOne
@@ -46,12 +46,12 @@ public class PracticeSession {
         this.targetYards = targetYards;
     }
 
-    public Integer getAverageYards() {
-        return averageYards;
+    public Integer getAverageCarry() {
+        return averageCarry;
     }
 
-    public void setAverageYards(Integer averageYards) {
-        this.averageYards = averageYards;
+    public void setAverageCarry(Integer averageCarry) {
+        this.averageCarry = averageCarry;
     }
 
     public Integer getShotCount() {
