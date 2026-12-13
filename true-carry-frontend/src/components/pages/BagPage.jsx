@@ -1,21 +1,25 @@
 import React from 'react';
 import ClubList from "../ClubList";
 import ClubForm from "../ClubForm";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { API_URL } from "../../api";
 
-//Hardcoded array for club cards on club picker screen
-const startingClubs = [
-    { id: 1, name: "Driver", type: "Driver", claimedYards: 250},
-    { id: 2, name: "7-iron", type: "Iron", claimedYards: 150},
-    { id: 3, name: "Pitching Wedge", type: "Wedge", claimedYards: 110},
-    { id: 4, name: "9-iron", type: "Iron", claimedYards: 130}
-];
+
 
 function BagPage () {
 
 const navigate = useNavigate();
-const [clubs, setClubs] = useState(startingClubs);
+const [clubs, setClubs] = useState([]);
+
+useEffect(() => {
+    async function loadClubs() {
+        const response = await fetch(`${API_URL}/clubs`);
+        const data = await response.json();
+        setClubs(data);
+    }
+    loadClubs();
+}, []);
 
 function log (id) {
     navigate(`/log/${id}`);
