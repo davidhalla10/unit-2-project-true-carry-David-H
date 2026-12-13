@@ -1,5 +1,6 @@
 package com.truecarry.unit_2.controllers;
 
+import com.truecarry.unit_2.repositories.PracticeSessionRepository;
 import com.truecarry.unit_2.models.Club;
 import com.truecarry.unit_2.repositories.ClubRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,9 @@ public class ClubController {
 
     @Autowired
     private ClubRepository clubRepository;
+
+    @Autowired
+    private PracticeSessionRepository sessionRepository;
 
     @GetMapping
     public List<Club> getAllClubs() {
@@ -51,11 +55,14 @@ public class ClubController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteClub(@PathVariable Long id) {
-        if (!clubRepository.existsById(id)) {
+    public ResponseEntity<Club> deleteClub(@PathVariable Long id) {
+        Club club = clubRepository.findById(id).orElse(null);
+
+        if (club == null) {
             return ResponseEntity.notFound().build();
         }
-        clubRepository.deleteById(id);
-        return ResponseEntity.notFound().build();
+        sessionRepository.deleteAll(sessionRepository.findByClubIdOrderByDateDescIdDesc(id));
+        clubRepository.delete(club);
+        return ResponseEntity.ok(club);
     }
 }
