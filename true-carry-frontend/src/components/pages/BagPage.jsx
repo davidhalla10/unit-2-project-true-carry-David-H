@@ -45,11 +45,14 @@ async function handleAdd (values) {
     setClubs([...clubs, savedClub])
 }
 
-function handleDelete (id) {
-    setClubs(clubs.filter((club) => club.id !== id))
+async function handleDelete (id) {
+    const response = await fetch (`${API_URL}/clubs/${id}`, {
+        method: "DELETE",
+    })
+    if (response.ok) {
+        setClubs(clubs.filter((club) => club.id !== id))
+    }
 }
-
-
     return(
         <>
         <main>
