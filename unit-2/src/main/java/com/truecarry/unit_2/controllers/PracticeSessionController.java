@@ -41,4 +41,16 @@ public class PracticeSessionController {
 
         return ResponseEntity.ok(sessionRepository.save(session));
     }
+
+    @DeleteMapping("/sessions/{id}")
+    public ResponseEntity<PracticeSession> deleteSession(@PathVariable Long id) {
+        PracticeSession session = sessionRepository.findById(id).orElse(null);
+
+        if (session == null) {
+            return ResponseEntity.notFound().build();
+        }
+        sessionRepository.delete(session);
+
+        return ResponseEntity.ok(session);
+    }
 }
