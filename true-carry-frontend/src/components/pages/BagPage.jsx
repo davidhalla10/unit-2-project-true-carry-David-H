@@ -12,6 +12,7 @@ function BagPage () {
 const navigate = useNavigate();
 const [clubs, setClubs] = useState([]);
 
+// Loads user's clubs from backend when page opens
 useEffect(() => {
     async function loadClubs() {
         const response = await fetch(`${API_URL}/clubs`);
@@ -25,17 +26,23 @@ function log (id) {
     navigate(`/log/${id}`);
 }
 
-// Used Date.now() to generate a
-// unique ID for each club.
-function handleAdd (values) {
+// Posts new clubs from the form to the db
+async function handleAdd (values) {
     const newClub = {
-        id: Date.now(),
         name: values.name,
         type: values.type,
         claimedYards: Number(values.claimedYards),
         inBag: values.inBag,
     }
-    setClubs([...clubs, newClub])
+
+    const response = await fetch(`${API_URL}/clubs`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newClub),
+    });
+
+    const savedClub = await response.json();
+    setClubs([...clubs, savedClub])
 }
 
 function handleDelete (id) {
