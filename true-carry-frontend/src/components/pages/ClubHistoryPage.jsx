@@ -31,8 +31,12 @@ function ClubHistoryPage() {
     }
 
     return (
-        <>
-        </>
+        <main>
+            <h1>{club.name} History</h1>
+            <p>You said: {club.claimedYards} yds</p>
+
+            {sessions.length === 0 && <p>No saved sessions for this club.</p>}
+        </main>
     )
 }
 
