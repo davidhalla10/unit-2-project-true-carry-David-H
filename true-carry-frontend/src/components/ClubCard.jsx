@@ -1,7 +1,7 @@
 import React from "react";
 import { useState } from "react";
 
-function ClubCard({ club, onDelete, onLog }) {
+function ClubCard({ club, onDelete, onLog, onUpdate }) {
     const [isEditing, setIsEditing] = useState(false);
     const [editName, setEditName] = useState(club.name);
     const [editYards, setEditYards] = useState(club.claimedYards)
