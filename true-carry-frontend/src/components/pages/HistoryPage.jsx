@@ -32,6 +32,10 @@ function HistoryPage() {
 
     return (
         <main>
+            <h1>History</h1>
+            <p>Pick a club to see how its carry has changed over time</p>
+
+            {clubs.length === 0 && <p>No Saved Sessions Yet. Log a session from My Bag</p>}
 
         </main>
     );
