@@ -22,7 +22,13 @@ function ClubHistoryPage() {
         loadHistory();
     }, [clubId]);
 
-
+    if (club === null) {
+        return (
+            <main>
+                <p>Loading</p>
+            </main>
+        );
+    }
 
     return (
         <>
