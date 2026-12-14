@@ -54,6 +54,7 @@ function ClubHistoryPage() {
                         <p>Target: {session.targetYards} yds</p>
                         <p>Average Carry: {session.averageCarry} yds</p>
                         <p>Shots: {session.shotCount}</p>
+                        <button className="btn-card" onClick={() => handleDeleteSession(session.id)}>Delete</button>
                     </li>
                 ))}
             </ul>
