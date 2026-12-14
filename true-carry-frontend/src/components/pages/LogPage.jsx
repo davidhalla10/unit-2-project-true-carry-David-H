@@ -1,5 +1,7 @@
 import React from "react";
 import { useState } from "react";
+import { useParams } from "react";
+import { API_URL } from "../../api";
 
 const outcomes = [
     { label: "Way short", offset: -16 },
@@ -16,6 +18,8 @@ function LogPage () {
     const [target, setTarget] = useState(null);
     const [step, setStep] = useState('target');
     const [shots, setShots] = useState([]);
+    const { clubId } = useParams();
+    const [saved, isSaved] = useState(false);
 
     // useState for different screens
     function pickTarget (yards) {
