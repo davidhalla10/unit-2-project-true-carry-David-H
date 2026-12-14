@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface PracticeSessionRepository extends JpaRepository<PracticeSession, Long> {
-    List<PracticeSession> findByClubIdOrderByDateDescIdDesc(Long clubid);
+    List<PracticeSession> findByClubIdOrderByDateDescIdDesc(Long clubId);
 }
