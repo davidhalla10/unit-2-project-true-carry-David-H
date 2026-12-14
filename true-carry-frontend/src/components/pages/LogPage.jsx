@@ -101,6 +101,24 @@ function LogPage () {
 
     const average = Math.round(total / shots.length);
 
+    async function saveSession() {
+        const newSession = {
+            targetYards: target,
+            averageCarry: average,
+            shotCount: shots.length,
+        };
+
+        const response = await fetch(`${API_URL}/clubs/${clubId}/sessions`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newSession),
+        });
+
+        if (response.ok) {
+            setSaved(true);
+        }
+    }
+
     return (
         <main>
             <h1>Your True Carry</h1>
