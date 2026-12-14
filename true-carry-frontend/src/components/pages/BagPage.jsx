@@ -81,7 +81,7 @@ function BagPage () {
             <h1>My Bag</h1>
             <p>Set what you think each club carries, then log a session to find out.</p>
             <ClubForm onAdd={handleAdd}/>
-            <ClubList clubs={clubs} onDelete={handleDelete} onLog={log}/>
+            <ClubList clubs={clubs} onDelete={handleDelete} onLog={log} onUpdate={handleUpdate}/>
         </main>
         
         </>
