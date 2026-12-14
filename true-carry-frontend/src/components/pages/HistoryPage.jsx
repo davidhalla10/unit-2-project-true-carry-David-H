@@ -1,6 +1,8 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { API_URL } from "../../api";
+import HistoryCard from "../HistoryCard";
 
 function HistoryPage() {
 
@@ -36,6 +38,12 @@ function HistoryPage() {
             <p>Pick a club to see how its carry has changed over time</p>
 
             {clubs.length === 0 && <p>No Saved Sessions Yet. Log a session from My Bag</p>}
+
+            <ul className="club-grid">
+                {clubs.map((club) => (
+                    <HistoryCard key={club.id} club={club} onHistory={showHistory} />
+                ))}
+            </ul>
 
         </main>
     );
