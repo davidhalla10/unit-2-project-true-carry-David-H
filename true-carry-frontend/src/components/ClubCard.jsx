@@ -7,12 +7,19 @@ function ClubCard({ club, onDelete, onLog }) {
     const [editYards, setEditYards] = useState(club.claimedYards)
 
     // Send whole club with edits made
-    function handleSave() {
+    function handleSave () {
         onUpdate({
             ...club,
             name: editName,
             claimedYards: Number(editYards),
         });
+        setIsEditing(false);
+    }
+
+    // Go back to normal view
+    function handleCancel () {
+        setEditName(club.name);
+        setEditYards(club.claimedYards);
         setIsEditing(false);
     }
 
