@@ -22,6 +22,16 @@ function ClubHistoryPage() {
         loadHistory();
     }, [clubId]);
 
+    async function handleDeleteSession(id) {
+        const response = await fetch(`${API_URL}/sessions/${id}`, {
+            method: "DELETE",
+        });
+
+        if (response.ok) {
+            setSessions(sessions.filter((session) => session.id !== id));
+        }
+    }
+
     if (club === null) {
         return (
             <main>
