@@ -16,7 +16,7 @@ function ClubHistoryPage() {
             setClub(clubData);
 
             const sessionResponse = await fetch(`${API_URL}/clubs/${clubId}/sessions`);
-            const sessionData = await sessionReponse.json();
+            const sessionData = await sessionResponse.json();
             setSessions(sessionData);
         }
         loadHistory();
@@ -36,6 +36,17 @@ function ClubHistoryPage() {
             <p>You said: {club.claimedYards} yds</p>
 
             {sessions.length === 0 && <p>No saved sessions for this club.</p>}
+
+            <ul className="session-list">
+                {sessions.map((session) => (
+                    <li key={session.id} className="session-item">
+                        <p>{session.date}</p>
+                        <p>Target: {session.targetYards} yds</p>
+                        <p>Average Carry: {session.averageCarry} yds</p>
+                        <p>Shots: {session.shotCount}</p>
+                    </li>
+                ))}
+            </ul>
         </main>
     )
 }
