@@ -6,6 +6,16 @@ function ClubCard({ club, onDelete, onLog }) {
     const [editName, setEditName] = useState(club.name);
     const [editYards, setEditYards] = useState(club.claimedYards)
 
+    // Send whole club with edits made
+    function handleSave() {
+        onUpdate({
+            ...club,
+            name: editName,
+            claimedYards: Number(editYards),
+        });
+        setIsEditing(false);
+    }
+
     return(
         <>
         <li className="club-card">
