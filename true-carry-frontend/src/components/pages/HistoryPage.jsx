@@ -26,7 +26,9 @@ function HistoryPage() {
         loadClubsWithSessions();
     }, []);
 
-
+    function showHistory(id) {
+        navigate(`/history/${id}`);
+    }
 
     return (
         <main>
