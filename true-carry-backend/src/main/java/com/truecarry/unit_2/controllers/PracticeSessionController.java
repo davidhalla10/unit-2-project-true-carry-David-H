@@ -20,6 +20,11 @@ public class PracticeSessionController {
     @Autowired
     private ClubRepository clubRepository;
 
+    @GetMapping("/sessions")
+    public List<PracticeSession> getAllSessions() {
+        return sessionRepository.findAll();
+    }
+
     @GetMapping("/clubs/{clubId}/sessions")
     public ResponseEntity<List<PracticeSession>> getSessionsForClub(@PathVariable Long clubId) {
         if (!clubRepository.existsById(clubId)) {

@@ -1,5 +1,7 @@
 import React from "react";
 import { useState } from "react";
+import { useParams } from "react-router";
+import { API_URL } from "../../api";
 
 const outcomes = [
     { label: "Way short", offset: -16 },
@@ -16,6 +18,8 @@ function LogPage () {
     const [target, setTarget] = useState(null);
     const [step, setStep] = useState('target');
     const [shots, setShots] = useState([]);
+    const { clubId } = useParams();
+    const [saved, setSaved] = useState(false);
 
     // useState for different screens
     function pickTarget (yards) {
@@ -97,12 +101,36 @@ function LogPage () {
 
     const average = Math.round(total / shots.length);
 
+    async function saveSession() {
+        const newSession = {
+            targetYards: target,
+            averageCarry: average,
+            shotCount: shots.length,
+        };
+
+        const response = await fetch(`${API_URL}/clubs/${clubId}/sessions`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newSession),
+        });
+
+        if (response.ok) {
+            setSaved(true);
+        }
+    }
+
     return (
         <main>
             <h1>Your True Carry</h1>
             <p>Aiming at the {target} yds flag</p>
             <p>Shots logged: {shots.length}</p>
             <p>Average Yardge: {average} </p>
+
+            <button className="btn" onClick={saveSession} disabled={saved}>
+                Save Session
+            </button>
+
+            {saved && <p>Session saved</p>}
         </main>
     )
 }
