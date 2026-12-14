@@ -9,31 +9,31 @@ import { API_URL } from "../../api";
 
 function BagPage () {
 
-const navigate = useNavigate();
-const [clubs, setClubs] = useState([]);
+    const navigate = useNavigate();
+    const [clubs, setClubs] = useState([]);
 
-// Loads user's clubs from backend when page opens
-useEffect(() => {
-    async function loadClubs() {
-        const response = await fetch(`${API_URL}/clubs`);
-        const data = await response.json();
-        setClubs(data);
+    // Loads user's clubs from backend when page opens
+    useEffect(() => {
+        async function loadClubs() {
+            const response = await fetch(`${API_URL}/clubs`);
+            const data = await response.json();
+            setClubs(data);
+        }
+        loadClubs();
+    }, []);
+
+    function log (id) {
+        navigate(`/log/${id}`);
     }
-    loadClubs();
-}, []);
 
-function log (id) {
-    navigate(`/log/${id}`);
-}
-
-// Posts new clubs from the form to the db
-async function handleAdd (values) {
-    const newClub = {
-        name: values.name,
-        type: values.type,
-        claimedYards: Number(values.claimedYards),
-        inBag: values.inBag,
-    }
+    // Posts new clubs from the form to the db
+    async function handleAdd (values) {
+        const newClub = {
+            name: values.name,
+            type: values.type,
+            claimedYards: Number(values.claimedYards),
+            inBag: values.inBag,
+        };
 
     const response = await fetch(`${API_URL}/clubs`, {
         method: "POST",
@@ -45,14 +45,36 @@ async function handleAdd (values) {
     setClubs([...clubs, savedClub])
 }
 
-async function handleDelete (id) {
-    const response = await fetch (`${API_URL}/clubs/${id}`, {
-        method: "DELETE",
-    })
-    if (response.ok) {
-        setClubs(clubs.filter((club) => club.id !== id))
+    async function handleDelete (id) {
+        const response = await fetch (`${API_URL}/clubs/${id}`, {
+            method: "DELETE",
+        })
+        if (response.ok) {
+            setClubs(clubs.filter((club) => club.id !== id));
+        };
     }
-}
+
+    async function handleUpdate (updatedClub) {
+        const response = await fetch (`${API_URL}/clubs/${updatedClub.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedClub),
+        });
+
+        if (response.ok) {
+            const savedClub = await response.json();
+
+            const newClubs = clubs.map((club) => {
+                if (club.id === savedClub.id) {
+                    return savedClub;
+                } else {
+                    return club;
+                }
+            });
+            setClubs(newClubs)
+        }
+    }
+
     return(
         <>
         <main>
