@@ -105,6 +105,16 @@ main {
     font-size: 16px;
 }
 
+.session-list {
+    list-style: none;
+    padding: 0;
+}
+
+.session-item {
+    border-bottom: 1px solid #216810;
+    padding: 1rem;
+}
+
 @media (min-width: 600px) {
     .club-grid{
         grid-template-columns: repeat(2, 1fr);

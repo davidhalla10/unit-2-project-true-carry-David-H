@@ -10,6 +10,7 @@ function Header() {
                     <li><NavLink to="/">Home</NavLink></li>
                     <li><NavLink to="/about">About</NavLink></li>
                     <li><NavLink to="/bag">My Bag</NavLink></li>
+                    <li><NavLink to="/history">History</NavLink></li>
                 </ul>
             </nav>
         </header>
