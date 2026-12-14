@@ -1,43 +1,79 @@
 import React from 'react';
 import ClubList from "../ClubList";
 import ClubForm from "../ClubForm";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { API_URL } from "../../api";
 
-//Hardcoded array for club cards on club picker screen
-const startingClubs = [
-    { id: 1, name: "Driver", type: "Driver", claimedYards: 250},
-    { id: 2, name: "7-iron", type: "Iron", claimedYards: 150},
-    { id: 3, name: "Pitching Wedge", type: "Wedge", claimedYards: 110},
-    { id: 4, name: "9-iron", type: "Iron", claimedYards: 130}
-];
+
 
 function BagPage () {
 
-const navigate = useNavigate();
-const [clubs, setClubs] = useState(startingClubs);
+    const navigate = useNavigate();
+    const [clubs, setClubs] = useState([]);
 
-function log (id) {
-    navigate(`/log/${id}`);
-}
+    // Loads user's clubs from backend when page opens
+    useEffect(() => {
+        async function loadClubs() {
+            const response = await fetch(`${API_URL}/clubs`);
+            const data = await response.json();
+            setClubs(data);
+        }
+        loadClubs();
+    }, []);
 
-// Used Date.now() to generate a
-// unique ID for each club.
-function handleAdd (values) {
-    const newClub = {
-        id: Date.now(),
-        name: values.name,
-        type: values.type,
-        claimedYards: Number(values.claimedYards),
-        inBag: values.inBag,
+    function log (id) {
+        navigate(`/log/${id}`);
     }
-    setClubs([...clubs, newClub])
+
+    // Posts new clubs from the form to the db
+    async function handleAdd (values) {
+        const newClub = {
+            name: values.name,
+            type: values.type,
+            claimedYards: Number(values.claimedYards),
+            inBag: values.inBag,
+        };
+
+    const response = await fetch(`${API_URL}/clubs`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newClub),
+    });
+
+    const savedClub = await response.json();
+    setClubs([...clubs, savedClub])
 }
 
-function handleDelete (id) {
-    setClubs(clubs.filter((club) => club.id !== id))
-}
+    async function handleDelete (id) {
+        const response = await fetch (`${API_URL}/clubs/${id}`, {
+            method: "DELETE",
+        })
+        if (response.ok) {
+            setClubs(clubs.filter((club) => club.id !== id));
+        };
+    }
 
+    async function handleUpdate (updatedClub) {
+        const response = await fetch (`${API_URL}/clubs/${updatedClub.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedClub),
+        });
+
+        if (response.ok) {
+            const savedClub = await response.json();
+
+            const newClubs = clubs.map((club) => {
+                if (club.id === savedClub.id) {
+                    return savedClub;
+                } else {
+                    return club;
+                }
+            });
+            setClubs(newClubs)
+        }
+    }
 
     return(
         <>
@@ -45,7 +81,7 @@ function handleDelete (id) {
             <h1>My Bag</h1>
             <p>Set what you think each club carries, then log a session to find out.</p>
             <ClubForm onAdd={handleAdd}/>
-            <ClubList clubs={clubs} onDelete={handleDelete} onLog={log}/>
+            <ClubList clubs={clubs} onDelete={handleDelete} onLog={log} onUpdate={handleUpdate}/>
         </main>
         
         </>
