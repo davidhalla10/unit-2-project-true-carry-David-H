@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
-import { useParams } from "react";
+import { useParams } from "react-router";
 import { API_URL } from "../../api";
 
 const outcomes = [
@@ -19,7 +19,7 @@ function LogPage () {
     const [step, setStep] = useState('target');
     const [shots, setShots] = useState([]);
     const { clubId } = useParams();
-    const [saved, isSaved] = useState(false);
+    const [saved, setSaved] = useState(false);
 
     // useState for different screens
     function pickTarget (yards) {
@@ -125,6 +125,12 @@ function LogPage () {
             <p>Aiming at the {target} yds flag</p>
             <p>Shots logged: {shots.length}</p>
             <p>Average Yardge: {average} </p>
+
+            <button className="btn" onClick={saveSession} disabled={saved}>
+                Save Session
+            </button>
+
+            {saved && <p>Session saved</p>}
         </main>
     )
 }
