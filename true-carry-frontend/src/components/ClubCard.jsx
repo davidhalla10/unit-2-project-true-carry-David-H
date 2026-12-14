@@ -1,6 +1,11 @@
 import React from "react";
+import { useState } from "react";
 
 function ClubCard({ club, onDelete, onLog }) {
+    const [isEditing, setIsEditing] = useState(false);
+    const [editName, setEditName] = useState(club.name);
+    const [editYards, setEditYards] = useState(club.claimedYards)
+
     return(
         <>
         <li className="club-card">
