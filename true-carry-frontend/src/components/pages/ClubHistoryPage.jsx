@@ -1,6 +1,6 @@
 import React from "react";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 import { API_URL } from "../../api";
 
 function ClubHistoryPage() {
@@ -13,13 +13,25 @@ function ClubHistoryPage() {
     // Loads a club and its saved sessions once page opens
     useEffect(() => {
         async function loadHistory() {
-            const clubResponse = await fetch(`${API_URL}/clubs/${clubId}`);
-            const clubData = await clubResponse.json();
-            setClub(clubData);
+            setLoading(true);
+            setError("");
 
-            const sessionResponse = await fetch(`${API_URL}/clubs/${clubId}/sessions`);
-            const sessionData = await sessionResponse.json();
-            setSessions(sessionData);
+            try {
+                const clubResponse = await fetch(`${API_URL}/clubs/${clubId}`);
+                if (clubResponse.ok) {
+                    const clubData = await clubResponse.json();
+                    setClub(clubData);
+
+                    const sessionResponse = await fetch(`${API_URL}/clubs/${clubId}/sessions`);
+                    const sessionData = await sessionResponse.json();
+                    setSessions(sessionData); 
+                } else {
+                    setError("We could not find that club.");
+                } 
+            } catch (err) {
+                setError("Could not connect to the server. Make sure the backend is running");
+            }
+            setLoading(false);
         }
         loadHistory();
     }, [clubId]);
@@ -34,12 +46,21 @@ function ClubHistoryPage() {
         }
     }
 
-    if (club === null) {
+    if (loading) {
         return (
             <main>
                 <p>Loading</p>
             </main>
         );
+    }
+
+    if (error) {
+        return (
+            <main>
+                <p className="error-message">{error}</p>
+                <Link to="/history">Back To History</Link>
+            </main>
+        )
     }
 
     return (
