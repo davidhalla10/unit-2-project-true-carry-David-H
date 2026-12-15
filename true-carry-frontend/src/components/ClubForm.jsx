@@ -11,7 +11,8 @@ const emptyForm = {
 
 function ClubForm ({ onAdd }) {
 
-const [values, setValues] = useState(emptyForm);
+    const [values, setValues] = useState(emptyForm);
+    const [errors, setErrors] = useState({});
 
     function change (event) {
         const { name, value, type, checked } = event.target;
@@ -27,6 +28,21 @@ const [values, setValues] = useState(emptyForm);
             ...values,
             [name]: newValue,
         })
+    }
+
+    function validate() {
+        const newErrors = {};
+
+        if (values.name.trim() === "") {
+            newErrors.name = "Please enter a club name.";
+        }
+
+        if (values.claimedYards === "") {
+            newErrors.claimedYards = "Please enter how far this club carries.";
+        } else if (Number(values.claimedYards) < 1 || Number(values.claimedYards) > 400) {
+            newErrors.claimedYards = "Carry must be between 1 and 400 yards.";
+        }
+        return newErrors;
     }
 
     function handleSubmit (event) {
