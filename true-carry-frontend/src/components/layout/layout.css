@@ -25,10 +25,11 @@ footer-text{
 .nav-list a{
   text-decoration: none;
   color:antiquewhite;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-list a:hover{
-  color:white;
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {

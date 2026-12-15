@@ -43,8 +43,8 @@ const AboutPage = () => {
                 <h2>About This Project</h2>
                     <p>
                         True Carry was built by David Halla as a portfolio project for LaunchCode. The current version is a 
-                        React application using Vite, with React Router for navigation and browser localStorage for saving your 
-                        bag and your shot history. I built True Carry because as a golfer, I wanted something that could reliably track my distances with my clubs.
+                        React application using Vite, with React Router for navigation. The project uses Spring Boot and MySQL for saving your bag and your shot history.
+                        I built True Carry because as a golfer, I wanted something that could reliably track my distances with my clubs.
                         Launch monitors are too expensive, upwards of $20,000. And I don't have access to a golf simulator which a lot of golfers can relate to. 
                         Whenever I'm stood on a par 3, I never know what club to take out because I generally don't how far my clubs go. I'm sick of guessing
                         how far my clubs go. It is costing me rounds that I should be scoring better on. If you are having trouble on how far your clubs really go, join the True Carry Family!
