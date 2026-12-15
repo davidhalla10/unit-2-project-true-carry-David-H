@@ -47,7 +47,7 @@ function ClubForm ({ onAdd }) {
 
     function handleSubmit (event) {
         event.preventDefault();
-        
+
         const newErrors = validate();
         setErrors(newErrors);
         
@@ -66,6 +66,7 @@ function ClubForm ({ onAdd }) {
             <div>
                 <label htmlFor="name">Club name</label>
                 <input id="name" name="name" type="text" value={values.name} onChange={change}/>
+                {errors.name && <p className="error-message">{errors.name}</p>}
             </div>
             <div>
                 <label htmlFor="type">Club type</label>
@@ -81,6 +82,7 @@ function ClubForm ({ onAdd }) {
             <div>
                 <label htmlFor="claimedYards">Claimed Carry</label>
                 <input id="claimedYards" name="claimedYards" type="number" value={values.claimedYards} onChange={change}/>
+                {errors.claimedYards && <p className="error-message">{errors.claimedYards}</p>}
             </div>
 
             <button className="btn" type="submit">Add Club</button>
