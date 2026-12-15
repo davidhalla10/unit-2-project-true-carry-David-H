@@ -17,9 +17,18 @@ function BagPage () {
     // Loads user's clubs from backend when page opens
     useEffect(() => {
         async function loadClubs() {
-            const response = await fetch(`${API_URL}/clubs`);
-            const data = await response.json();
-            setClubs(data);
+            try {
+                const response = await fetch(`${API_URL}/clubs`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setClubs(data);
+                } else {
+                    setError("Could not load your clubs. Please try again.");
+                }
+            } catch (err) {
+                setError("Could not connect to the server. Make sure the backend is running.");
+            }
+            setLoading(false);
         }
         loadClubs();
     }, []);
