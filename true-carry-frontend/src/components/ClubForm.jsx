@@ -47,6 +47,14 @@ function ClubForm ({ onAdd }) {
 
     function handleSubmit (event) {
         event.preventDefault();
+        
+        const newErrors = validate();
+        setErrors(newErrors);
+        
+        if (newErrors.name || newErrors.claimedYards) {
+            return;
+        }
+
         onAdd(values);
         setValues(emptyForm);
     }
