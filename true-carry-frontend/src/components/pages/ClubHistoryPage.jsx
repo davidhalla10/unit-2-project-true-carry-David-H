@@ -7,6 +7,8 @@ function ClubHistoryPage() {
     const { clubId } = useParams();
     const [club, setClub] = useState(null);
     const [sessions, setSessions] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Loads a club and its saved sessions once page opens
     useEffect(() => {
