@@ -1,5 +1,6 @@
 import React from "react";
 import { useState } from 'react';
+import { validateClub } from "../validation";
 
 const emptyForm = {
     name: '',
@@ -11,7 +12,8 @@ const emptyForm = {
 
 function ClubForm ({ onAdd }) {
 
-const [values, setValues] = useState(emptyForm);
+    const [values, setValues] = useState(emptyForm);
+    const [errors, setErrors] = useState({});
 
     function change (event) {
         const { name, value, type, checked } = event.target;
@@ -29,8 +31,17 @@ const [values, setValues] = useState(emptyForm);
         })
     }
 
+
     function handleSubmit (event) {
         event.preventDefault();
+
+        const newErrors = validateClub(values.name, values.claimedYards);
+        setErrors(newErrors);
+        
+        if (newErrors.name || newErrors.claimedYards) {
+            return;
+        }
+
         onAdd(values);
         setValues(emptyForm);
     }
@@ -42,6 +53,7 @@ const [values, setValues] = useState(emptyForm);
             <div>
                 <label htmlFor="name">Club name</label>
                 <input id="name" name="name" type="text" value={values.name} onChange={change}/>
+                {errors.name && <p className="error-message">{errors.name}</p>}
             </div>
             <div>
                 <label htmlFor="type">Club type</label>
@@ -57,6 +69,7 @@ const [values, setValues] = useState(emptyForm);
             <div>
                 <label htmlFor="claimedYards">Claimed Carry</label>
                 <input id="claimedYards" name="claimedYards" type="number" value={values.claimedYards} onChange={change}/>
+                {errors.claimedYards && <p className="error-message">{errors.claimedYards}</p>}
             </div>
 
             <button className="btn" type="submit">Add Club</button>
