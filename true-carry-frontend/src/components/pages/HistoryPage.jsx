@@ -8,6 +8,8 @@ function HistoryPage() {
 
     const navigate = useNavigate();
     const [clubs, setClubs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Loads all sessions, keeps each club that has a session only once 
     useEffect(() => {
