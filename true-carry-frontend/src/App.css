@@ -18,6 +18,7 @@ body{
   background-color: #216810;
   color:antiquewhite;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover{

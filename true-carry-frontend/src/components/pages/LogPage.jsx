@@ -48,7 +48,7 @@ function LogPage () {
             <ul className="target-grid">
                 {targets.map((yards) => (
                     <li key={yards}>
-                        <button onClick={() => pickTarget(yards)} className="btn btn-flag">
+                        <button onClick={() => pickTarget(yards)} className="btn btn-flag" alt="">
                             <img src="/golf-flag.png" className="flag-icon"></img>
                             <span>{yards} yds</span>
                         </button>

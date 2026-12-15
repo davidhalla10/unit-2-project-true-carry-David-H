@@ -20,7 +20,8 @@
     border-radius: 10px;
     border: 2px solid #216810;
     padding: 1rem;
-    color:antiquewhite
+    color:antiquewhite;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .club-card:hover{
@@ -77,6 +78,7 @@ main {
     border: 2px solid #216810;
     cursor: pointer;
     padding: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-card:hover{
@@ -133,5 +135,11 @@ main {
     }
     .outcome-grid{
         grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .club-grid {
+        grid-template-columns: repeat(3, 1fr)
     }
 }
