@@ -11,13 +11,24 @@ function BagPage () {
 
     const navigate = useNavigate();
     const [clubs, setClubs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Loads user's clubs from backend when page opens
     useEffect(() => {
         async function loadClubs() {
-            const response = await fetch(`${API_URL}/clubs`);
-            const data = await response.json();
-            setClubs(data);
+            try {
+                const response = await fetch(`${API_URL}/clubs`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setClubs(data);
+                } else {
+                    setError("Could not load your clubs. Please try again.");
+                }
+            } catch (err) {
+                setError("Could not connect to the server. Make sure the backend is running.");
+            }
+            setLoading(false);
         }
         loadClubs();
     }, []);
@@ -81,6 +92,9 @@ function BagPage () {
             <h1>My Bag</h1>
             <p>Set what you think each club carries, then log a session to find out.</p>
             <ClubForm onAdd={handleAdd}/>
+            {loading && <p>Loading your clubs...</p>}
+            {error && <p className="error-message">{error}</p>}
+            {!loading && !error && clubs.length === 0 && <p>Your bag is empty. Add your first club above.</p>}
             <ClubList clubs={clubs} onDelete={handleDelete} onLog={log} onUpdate={handleUpdate}/>
         </main>
         

@@ -8,22 +8,31 @@ function HistoryPage() {
 
     const navigate = useNavigate();
     const [clubs, setClubs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Loads all sessions, keeps each club that has a session only once 
     useEffect(() => {
         async function loadClubsWithSessions() {
-            const response = await fetch(`${API_URL}/sessions`);
-            const sessions = await response.json();
-
-            const clubsWithSessions = [];
-            for (const session of sessions) {
-                const alreadyAdded = clubsWithSessions.find((club) => club.id === session.club.id);
-                
-                if (!alreadyAdded) {
-                    clubsWithSessions.push(session.club);
+            try {
+                const response = await fetch(`${API_URL}/sessions`);
+                if (response.ok) {
+                    const sessions = await response.json();
+                    const clubsWithSessions = [];
+                    for (const session of sessions) {
+                        const alreadyAdded = clubsWithSessions.find((club) => club.id === session.club.id);
+                        if (!alreadyAdded) {
+                            clubsWithSessions.push(session.club);
+                        }
+                    }
+                    setClubs(clubsWithSessions);
+                } else {
+                    setError("Could not load your history. Please try again.");
                 }
+            } catch (err) {
+                setError("Could not connect to the server. Make sure the backend is running.");
             }
-            setClubs(clubsWithSessions);
+            setLoading(false);
         }
         loadClubsWithSessions();
     }, []);
@@ -37,7 +46,9 @@ function HistoryPage() {
             <h1>History</h1>
             <p>Pick a club to see how its carry has changed over time</p>
 
-            {clubs.length === 0 && <p>No Saved Sessions Yet. Log a session from My Bag</p>}
+            {loading && <p>Loading your history...</p>}
+            {error && <p className="error-message">{error}</p>}
+            {!loading && !error && clubs.length === 0 && <p>No saved sessions yet. Log a session from My Bag.</p>}
 
             <ul className="club-grid">
                 {clubs.map((club) => (

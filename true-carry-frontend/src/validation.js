@@ -9,7 +9,7 @@ export function validateClub (name, claimedYards) {
 
     if (claimedYards === "") {
         errors.claimedYards = "Please enter how far this club carries.";
-    } else if (Number(claimedYards) < 1 || Number(claimeYards) > 400) {
+    } else if (Number(claimedYards) < 1 || Number(claimedYards) > 400) {
         errors.claimedYards = "Carry must be between 1 and 400 yards";
     }
 
