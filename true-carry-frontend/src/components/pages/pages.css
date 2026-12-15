@@ -40,6 +40,10 @@
     margin-top: 0.5rem;
 }
 
+.club-card .error-message {
+    color: #FFCCC7;
+}
+
 main {
     max-width: 1100px;
     margin: 0 auto;
