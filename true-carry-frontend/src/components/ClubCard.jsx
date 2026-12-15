@@ -1,13 +1,22 @@
 import React from "react";
 import { useState } from "react";
+import { validateClub } from "../validation";
 
 function ClubCard({ club, onDelete, onLog, onUpdate }) {
     const [isEditing, setIsEditing] = useState(false);
     const [editName, setEditName] = useState(club.name);
-    const [editYards, setEditYards] = useState(club.claimedYards)
+    const [editYards, setEditYards] = useState(club.claimedYards);
+    const [errors, setErrors] = useState({});
 
     // Send whole club with edits made
     function handleSave () {
+        const newErrors = validateClub(editName, editYards);
+        setErrors(newErrors);
+
+        if (newErrors.name || newErrors.claimedYards) {
+            return;
+        }
+
         onUpdate({
             ...club,
             name: editName,
@@ -20,6 +29,7 @@ function ClubCard({ club, onDelete, onLog, onUpdate }) {
     function handleCancel () {
         setEditName(club.name);
         setEditYards(club.claimedYards);
+        setErrors({});
         setIsEditing(false);
     }
 
@@ -30,10 +40,13 @@ function ClubCard({ club, onDelete, onLog, onUpdate }) {
                     Club name
                     <input type="text" value={editName} onChange={(event) => setEditName(event.target.value)}/>
                 </label>
+                {errors.name && <p className="error-message">{errors.name}</p>}
+
                 <label>
                     Claimed carry
                     <input type="number" value={editYards} onChange={(event) => setEditYards(event.target.value)}/>
                 </label>
+                {errors.claimedYards && <p className="error-message">{errors.claimedYards}</p>}
                 <button className="btn-card" onClick={handleSave}>Save</button>
                 <button className="btn-card" onClick={handleCancel}>Cancel</button>
             </li>
