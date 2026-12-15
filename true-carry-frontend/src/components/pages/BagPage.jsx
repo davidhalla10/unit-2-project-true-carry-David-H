@@ -11,6 +11,8 @@ function BagPage () {
 
     const navigate = useNavigate();
     const [clubs, setClubs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Loads user's clubs from backend when page opens
     useEffect(() => {
