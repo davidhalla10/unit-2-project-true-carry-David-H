@@ -1,5 +1,6 @@
 import React from "react";
 import { useState } from 'react';
+import { validateClub } from "../validation";
 
 const emptyForm = {
     name: '',
@@ -30,25 +31,11 @@ function ClubForm ({ onAdd }) {
         })
     }
 
-    function validate() {
-        const newErrors = {};
-
-        if (values.name.trim() === "") {
-            newErrors.name = "Please enter a club name.";
-        }
-
-        if (values.claimedYards === "") {
-            newErrors.claimedYards = "Please enter how far this club carries.";
-        } else if (Number(values.claimedYards) < 1 || Number(values.claimedYards) > 400) {
-            newErrors.claimedYards = "Carry must be between 1 and 400 yards.";
-        }
-        return newErrors;
-    }
 
     function handleSubmit (event) {
         event.preventDefault();
 
-        const newErrors = validate();
+        const newErrors = validateClub(values.name, values.claimedYards);
         setErrors(newErrors);
         
         if (newErrors.name || newErrors.claimedYards) {
